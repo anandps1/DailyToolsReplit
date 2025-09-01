@@ -12,12 +12,12 @@ import { cn } from "@/lib/utils";
 
 const tabs = [
   { id: 'password', label: '🔐 Password Generator', component: PasswordGenerator, color: 'from-red-500 to-orange-500' },
-  { id: 'stopwatch', label: '⏱️ Stopwatch', component: Stopwatch, color: 'from-green-500 to-emerald-500' },
+  { id: 'signature', label: '✍️ Signature', component: SignatureMaker, color: 'from-pink-500 to-rose-500' },
   { id: 'worldtime', label: '🌍 World Time', component: WorldTime, color: 'from-blue-500 to-cyan-500' },
+  { id: 'stopwatch', label: '⏱️ Stopwatch', component: Stopwatch, color: 'from-green-500 to-emerald-500' },
   { id: 'qr', label: '📱 QR Code', component: QRGenerator, color: 'from-purple-500 to-violet-500' },
   { id: 'barcode', label: '📊 Barcode', component: BarcodeGenerator, color: 'from-indigo-500 to-blue-500' },
   { id: 'uuid', label: '🆔 UUID', component: UUIDGenerator, color: 'from-teal-500 to-green-500' },
-  { id: 'signature', label: '✍️ Signature', component: SignatureMaker, color: 'from-pink-500 to-rose-500' },
 ];
 
 export default function Home() {
