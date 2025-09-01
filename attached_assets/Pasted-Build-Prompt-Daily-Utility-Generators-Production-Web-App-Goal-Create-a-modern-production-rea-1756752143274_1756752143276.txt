@@ -1,0 +1,237 @@
+Build Prompt: “Daily Utility Generators” – Production Web App
+
+Goal: Create a modern, production-ready web app that offers:
+
+Random Password Generator (rules + copy/save)
+
+QR Code Generator (text/URL → PNG/SVG download)
+
+Barcode Generator (Code128/EAN-13 → PNG/SVG)
+
+UUID Generator (v4 & v7, bulk)
+
+Invoice Generator (form → PDF download; logo, items, tax, totals)
+
+Signature Maker (canvas pad → PNG/SVG/PDF export)
+
+The app must be fast, SEO-friendly, secure, and scalable with clean UI.
+
+1) Tech Stack & Project Setup
+
+Framework: Next.js 14 (App Router) + TypeScript
+
+Styling: Tailwind CSS + shadcn/ui components
+
+State: React Server Components + client components where needed
+
+Icons: lucide-react
+
+Build/Deploy: Vercel (or Netlify)
+
+Lint/Format: ESLint, Prettier, Husky pre-commit
+
+Key Libraries:
+
+Password: custom generator (no heavy deps)
+
+UUID: uuid
+
+QR: qrcode (server) or qrcode.react (client)
+
+Barcode: jsbarcode (via canvas/svg)
+
+Invoice PDF: pdfmake (server) or pdf-lib
+
+Signature pad: signature_pad
+
+Rate limiting: @upstash/ratelimit + Upstash Redis (or in-memory fallback)
+
+Analytics: Vercel Analytics or Plausible
+
+SEO: next-seo (or custom metadata)
+
+Forms/Validation: react-hook-form + zod
+
+Testing: Jest (unit) + Playwright (e2e)
+
+2) App Requirements
+Global
+
+Responsive, accessible (WCAG 2.1 AA), mobile-first.
+
+Top navbar with app name, dark mode toggle, quick links to each tool.
+
+Left sidebar (desktop) / sheet drawer (mobile) with tool list.
+
+Footer: FAQ, Privacy, Terms, contact mailto:, social links.
+
+Pages (App Router)
+
+/ Home: hero (value prop: free, privacy-first), feature grid, CTA cards → tools.
+
+/password, /qr, /barcode, /uuid, /invoice, /signature
+
+/privacy, /terms, /about, /sitemap.xml, /robots.txt
+
+UI/UX
+
+Use Card components for each tool.
+
+Each tool page: inputs on left/top, live preview on right/bottom, Copy & Download buttons.
+
+Show small tips/help text (strength meters, format notes).
+
+3) Tool Specs & API (where applicable)
+A) Password Generator
+
+Inputs: length (8–64), include uppercase/lowercase/digits/symbols, exclude look-alikes, avoid ambiguous.
+
+Outputs: password + strength meter + copy + “Generate N” bulk (CSV/txt download).
+
+Implement deterministic generation when a seed is provided.
+
+No server call needed; client-side.
+
+B) QR Code Generator
+
+Inputs: text/URL, size (256–1024), margin, error correction (L/M/Q/H), format (PNG/SVG).
+
+Preview updates live; Download PNG/SVG.
+
+Implement as server action that returns base64 or as client render with export.
+
+C) Barcode Generator
+
+Inputs: mode (Code128, EAN-13), value, width/height, display value label toggle, format (PNG/SVG).
+
+Render with canvas/SVG; Download button.
+
+D) UUID Generator
+
+Options: v4 & v7, quantity (1–1000), delimiter (dash/none), uppercase toggle.
+
+Copy list + Download CSV/TXT.
+
+E) Invoice Generator (PDF)
+
+Form: seller/buyer info, logo upload, currency, items (name, qty, price, tax), notes, terms, due date.
+
+Auto-calculate subtotal, tax, discount, grand total.
+
+Generate PDF server-side (pdfmake) with simple template + optional logo.
+
+Download PDF, and Save JSON (for later reload).
+
+Optional shareable link using short ID (store JSON in server session or Redis).
+
+F) Signature Maker
+
+Canvas with pen color, thickness, clear/undo.
+
+Export PNG (transparent), SVG, and PDF (single page).
+
+Drag-drop image background toggle (optional).
+
+4) Privacy & Security
+
+All tools run client-side when possible; files generated in-browser.
+
+For server actions (PDF, caching), do not persist PII by default; ephemeral unless user opts-in.
+
+Add rate limiting on API routes.
+
+Sanitise/validate inputs with zod.
+
+CSP headers, X-Content-Type-Options, Referrer-Policy, Strict-Transport-Security.
+
+No tracking of content; analytics only page-level events.
+
+5) Performance & SEO
+
+Fast LCP: lightweight hero, optimized images, font preloads.
+
+Add metadata for each tool page (title, description, keywords).
+
+JSON-LD schema:
+
+SoftwareApplication for each tool page
+
+FAQPage on FAQ section
+
+Generate sitemap.xml and robots.txt.
+
+Lighthouse ≥ 90 on Performance/SEO/Accessibility.
+
+6) Testing & QA
+
+Unit Tests (Jest): utils (password rules, totals calc), components (render, props).
+
+E2E (Playwright): can generate password, QR/Barcode download, UUID bulk, invoice PDF, signature export.
+
+CI: GitHub Actions → lint, typecheck, test, build.
+
+7) Sample Project Structure
+/app
+  /(site)/page.tsx                # Home
+  /password/page.tsx
+  /qr/page.tsx
+  /barcode/page.tsx
+  /uuid/page.tsx
+  /invoice/page.tsx
+  /signature/page.tsx
+  /api/invoice/route.ts           # PDF generation (POST)
+  /api/shortlink/route.ts         # optional share links
+/components
+  /ui/*                           # shadcn/ui
+  PasswordCard.tsx
+  QRCard.tsx
+  BarcodeCard.tsx
+  UUIDCard.tsx
+  InvoiceForm.tsx
+  SignaturePad.tsx
+/lib
+  password.ts                     # generator + strength
+  barcode.ts
+  qr.ts
+  invoice.ts                      # totals & pdf template
+  uuid.ts
+  validators.ts                   # zod schemas
+  seo.ts                          # next-seo helpers
+  ratelimit.ts
+/public
+  /og/*                           # OG images
+
+8) Acceptance Criteria (Definition of Done)
+
+All six tools work, with live preview & download.
+
+Invoice generates a correct PDF with logo and totals.
+
+Signature exports PNG/SVG/PDF.
+
+Pages are indexed with proper SEO metadata & JSON-LD.
+
+Rate limiting active on API routes.
+
+Lighthouse scores ≥ 90.
+
+Deployed to Vercel with environment variables documented.
+
+9) Nice-to-Have (if time permits)
+
+PWA: installable, offline for client-side tools.
+
+i18n (English + Hindi).
+
+“My Files” local storage: last 5 configs per tool.
+
+Deliverables
+
+Full codebase with README (setup, env, scripts).
+
+Tests (Jest + Playwright) passing in CI.
+
+Deployed URL + preview links.
+
+Now generate the project with this spec.
+If any ambiguity arises, choose the option that maximizes speed, privacy, and DX, then document the choice in README.
