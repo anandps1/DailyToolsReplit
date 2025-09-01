@@ -133,6 +133,58 @@ export default function BarcodeGenerator() {
     });
   };
 
+  // Handle value input with real-time filtering
+  const handleValueChange = (inputValue: string) => {
+    let filteredValue = inputValue;
+    let errorMessage = "";
+
+    // Apply format-specific filtering
+    switch (barcodeType) {
+      case "EAN13":
+        // Only allow digits, max 13 characters
+        filteredValue = inputValue.replace(/\D/g, '').slice(0, 13);
+        if (inputValue !== filteredValue) {
+          errorMessage = "EAN-13 only accepts digits (0-9)";
+        }
+        break;
+      
+      case "UPC":
+        // Only allow digits, max 12 characters
+        filteredValue = inputValue.replace(/\D/g, '').slice(0, 12);
+        if (inputValue !== filteredValue) {
+          errorMessage = "UPC-A only accepts digits (0-9)";
+        }
+        break;
+      
+      case "CODE39":
+        // Allow uppercase letters, numbers, and specific symbols
+        filteredValue = inputValue.toUpperCase().replace(/[^A-Z0-9 $%*+\-./:]/g, '').slice(0, 40);
+        if (inputValue.toUpperCase() !== filteredValue) {
+          errorMessage = "CODE39 only accepts A-Z, 0-9, and symbols: $ % * + - . / :";
+        }
+        break;
+      
+      case "CODE128":
+      default:
+        // CODE128 supports all ASCII characters, but limit length
+        filteredValue = inputValue.slice(0, 80);
+        break;
+    }
+
+    setValue(filteredValue);
+    
+    // Show temporary error message for invalid characters
+    if (errorMessage) {
+      setError(errorMessage);
+      // Clear error after 2 seconds
+      setTimeout(() => {
+        setError(null);
+      }, 2000);
+    } else {
+      setError(null);
+    }
+  };
+
   // Handle numeric inputs with validation
   const handleWidthChange = (value: string) => {
     const numValue = parseFloat(value);
@@ -177,8 +229,19 @@ export default function BarcodeGenerator() {
     switch (barcodeType) {
       case "EAN13": return "Enter 12-13 digits (e.g., 123456789012)";
       case "UPC": return "Enter 11-12 digits (e.g., 12345678901)";
-      case "CODE39": return "Enter alphanumeric text (A-Z, 0-9)";
+      case "CODE39": return "Enter A-Z, 0-9, $ % * + - . / :";
       default: return "Enter barcode value...";
+    }
+  };
+
+  // Get help text based on barcode type
+  const getHelpText = () => {
+    switch (barcodeType) {
+      case "EAN13": return "Only digits allowed, automatically limited to 13 characters";
+      case "UPC": return "Only digits allowed, automatically limited to 12 characters";
+      case "CODE39": return "Uppercase letters, numbers, and symbols: $ % * + - . / : (max 40 chars)";
+      case "CODE128": return "All ASCII characters supported (max 80 characters)";
+      default: return "Enter value according to barcode format";
     }
   };
 
@@ -231,12 +294,12 @@ export default function BarcodeGenerator() {
                 type="text"
                 placeholder={getPlaceholder()}
                 value={value}
-                onChange={(e) => setValue(e.target.value)}
+                onChange={(e) => handleValueChange(e.target.value)}
                 className="mt-2"
                 data-testid="input-barcode-value"
               />
               <p className="text-xs text-muted-foreground mt-1">
-                Enter numeric value for EAN-13/UPC or alphanumeric for Code 128/39
+                {getHelpText()}
               </p>
             </div>
 
