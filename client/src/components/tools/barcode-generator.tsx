@@ -39,12 +39,18 @@ export default function BarcodeGenerator() {
       setError(null);
       
       // Validate input based on barcode type
-      if (barcodeType === "EAN13" && (!/^\d{12,13}$/.test(value) || value.length > 13)) {
-        throw new Error("EAN-13 requires exactly 12-13 digits");
+      if (barcodeType === "EAN13") {
+        if (!/^\d{12,13}$/.test(value)) {
+          throw new Error("EAN-13 requires exactly 12-13 digits");
+        }
+        // If 12 digits, jsbarcode will calculate check digit
+        // If 13 digits, jsbarcode will validate the check digit
       }
       
-      if (barcodeType === "UPC" && (!/^\d{11,12}$/.test(value) || value.length > 12)) {
-        throw new Error("UPC-A requires exactly 11-12 digits");
+      if (barcodeType === "UPC") {
+        if (!/^\d{11,12}$/.test(value)) {
+          throw new Error("UPC-A requires exactly 11-12 digits");
+        }
       }
       
       if (barcodeType === "CODE39" && !/^[A-Z0-9 $%*+\-.\/:]+$/.test(value)) {
@@ -227,7 +233,7 @@ export default function BarcodeGenerator() {
   // Get placeholder text based on barcode type
   const getPlaceholder = () => {
     switch (barcodeType) {
-      case "EAN13": return "Enter 12-13 digits (e.g., 123456789012)";
+      case "EAN13": return "Enter 12 digits (e.g., 471234567890)";
       case "UPC": return "Enter 11-12 digits (e.g., 12345678901)";
       case "CODE39": return "Enter A-Z, 0-9, $ % * + - . / :";
       default: return "Enter barcode value...";
