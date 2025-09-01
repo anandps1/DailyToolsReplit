@@ -7,10 +7,14 @@ import BarcodeGenerator from "@/components/tools/barcode-generator";
 import UUIDGenerator from "@/components/tools/uuid-generator";
 import InvoiceGenerator from "@/components/tools/invoice-generator";
 import SignatureMaker from "@/components/tools/signature-maker";
+import Stopwatch from "@/components/tools/stopwatch";
+import WorldTime from "@/components/tools/world-time";
 import { cn } from "@/lib/utils";
 
 const tabs = [
   { id: 'password', label: '🔐 Password Generator', component: PasswordGenerator },
+  { id: 'stopwatch', label: '⏱️ Stopwatch', component: Stopwatch },
+  { id: 'worldtime', label: '🌍 World Time', component: WorldTime },
   { id: 'qr', label: '📱 QR Code', component: QRGenerator },
   { id: 'barcode', label: '📊 Barcode', component: BarcodeGenerator },
   { id: 'uuid', label: '🆔 UUID', component: UUIDGenerator },
