@@ -46,7 +46,7 @@ export default function Home() {
                 Daily Utility Tools
               </h1>
               <p className="text-xs sm:text-sm lg:text-base text-gray-600 dark:text-gray-300 hidden sm:block">
-                Generate secure passwords, QR codes, barcodes, and more. All tools work offline for your privacy.
+                Your all-in-one daily utility hub! Generate secure passwords, create signatures, scan QR & barcodes, check world time, track with a stopwatch, and generate UUIDs — all in one place, instantly. All tools work offline for your privacy
               </p>
             </div>
           </div>
