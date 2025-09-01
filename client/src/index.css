@@ -1,0 +1,422 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(222.2, 84%, 4.9%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(222.2, 84%, 4.9%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(222.2, 84%, 4.9%);
+  --primary: hsl(221.2, 83.2%, 53.3%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(210, 40%, 96%);
+  --secondary-foreground: hsl(222.2, 84%, 4.9%);
+  --muted: hsl(210, 40%, 96%);
+  --muted-foreground: hsl(215.4, 16.3%, 46.9%);
+  --accent: hsl(210, 40%, 96%);
+  --accent-foreground: hsl(222.2, 84%, 4.9%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --border: hsl(214.3, 31.8%, 91.4%);
+  --input: hsl(214.3, 31.8%, 91.4%);
+  --ring: hsl(221.2, 83.2%, 53.3%);
+  --radius: 0.5rem;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --shadow-2xs: 0px 1px 2px 0px hsl(221.2, 83.2%, 53.3%, 0.05);
+  --shadow-xs: 0px 1px 2px 0px hsl(221.2, 83.2%, 53.3%, 0.05);
+  --shadow-sm: 0px 1px 2px 0px hsl(221.2, 83.2%, 53.3%, 0.05), 0px 1px 3px -1px hsl(221.2, 83.2%, 53.3%, 0.1);
+  --shadow: 0px 1px 2px 0px hsl(221.2, 83.2%, 53.3%, 0.05), 0px 1px 3px -1px hsl(221.2, 83.2%, 53.3%, 0.1);
+  --shadow-md: 0px 4px 6px -1px hsl(221.2, 83.2%, 53.3%, 0.1), 0px 2px 4px -1px hsl(221.2, 83.2%, 53.3%, 0.06);
+  --shadow-lg: 0px 10px 15px -3px hsl(221.2, 83.2%, 53.3%, 0.1), 0px 4px 6px -2px hsl(221.2, 83.2%, 53.3%, 0.05);
+  --shadow-xl: 0px 20px 25px -5px hsl(221.2, 83.2%, 53.3%, 0.1), 0px 10px 10px -5px hsl(221.2, 83.2%, 53.3%, 0.04);
+  --shadow-2xl: 0px 25px 50px -12px hsl(221.2, 83.2%, 53.3%, 0.25);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: hsl(222.2, 84%, 4.9%);
+  --foreground: hsl(210, 40%, 98%);
+  --card: hsl(222.2, 84%, 4.9%);
+  --card-foreground: hsl(210, 40%, 98%);
+  --popover: hsl(222.2, 84%, 4.9%);
+  --popover-foreground: hsl(210, 40%, 98%);
+  --primary: hsl(217.2, 91.2%, 59.8%);
+  --primary-foreground: hsl(222.2, 84%, 4.9%);
+  --secondary: hsl(217.2, 32.6%, 17.5%);
+  --secondary-foreground: hsl(210, 40%, 98%);
+  --muted: hsl(217.2, 32.6%, 17.5%);
+  --muted-foreground: hsl(215, 20.2%, 65.1%);
+  --accent: hsl(217.2, 32.6%, 17.5%);
+  --accent-foreground: hsl(210, 40%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --border: hsl(217.2, 32.6%, 17.5%);
+  --input: hsl(217.2, 32.6%, 17.5%);
+  --ring: hsl(224.3, 76.3%, 94.1%);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 0.5rem;
+  --shadow-2xs: 0px 1px 2px 0px hsl(217.2, 91.2%, 59.8%, 0.05);
+  --shadow-xs: 0px 1px 2px 0px hsl(217.2, 91.2%, 59.8%, 0.05);
+  --shadow-sm: 0px 1px 2px 0px hsl(217.2, 91.2%, 59.8%, 0.05), 0px 1px 3px -1px hsl(217.2, 91.2%, 59.8%, 0.1);
+  --shadow: 0px 1px 2px 0px hsl(217.2, 91.2%, 59.8%, 0.05), 0px 1px 3px -1px hsl(217.2, 91.2%, 59.8%, 0.1);
+  --shadow-md: 0px 4px 6px -1px hsl(217.2, 91.2%, 59.8%, 0.1), 0px 2px 4px -1px hsl(217.2, 91.2%, 59.8%, 0.06);
+  --shadow-lg: 0px 10px 15px -3px hsl(217.2, 91.2%, 59.8%, 0.1), 0px 4px 6px -2px hsl(217.2, 91.2%, 59.8%, 0.05);
+  --shadow-xl: 0px 20px 25px -5px hsl(217.2, 91.2%, 59.8%, 0.1), 0px 10px 10px -5px hsl(217.2, 91.2%, 59.8%, 0.04);
+  --shadow-2xl: 0px 25px 50px -12px hsl(217.2, 91.2%, 59.8%, 0.25);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  h1 {
+    @apply text-4xl lg:text-5xl;
+  }
+
+  h2 {
+    @apply text-2xl lg:text-3xl;
+  }
+
+  h3 {
+    @apply text-xl lg:text-2xl;
+  }
+
+  h4 {
+    @apply text-lg;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-md;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground;
+  }
+}
+
+@layer components {
+  /* Tab navigation styles */
+  .tab-content {
+    display: none;
+  }
+  
+  .tab-content.active {
+    display: block;
+  }
+
+  /* Signature canvas styles */
+  .signature-canvas {
+    border: 2px dashed hsl(var(--border));
+    cursor: crosshair;
+    transition: border-color 0.2s ease;
+  }
+
+  .signature-canvas:hover {
+    border-color: hsl(var(--primary));
+  }
+
+  .signature-canvas.drawing {
+    border-color: hsl(var(--primary));
+    border-style: solid;
+  }
+
+  /* Password strength meter styles */
+  .strength-meter {
+    height: 4px;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .strength-weak { 
+    background: hsl(var(--destructive)); 
+    width: 25%; 
+  }
+  
+  .strength-fair { 
+    background: hsl(38, 92%, 50%); 
+    width: 50%; 
+  }
+  
+  .strength-good { 
+    background: hsl(142, 76%, 36%); 
+    width: 75%; 
+  }
+  
+  .strength-strong { 
+    background: hsl(142, 69%, 58%); 
+    width: 100%; 
+  }
+
+  /* Loading spinner */
+  .spinner {
+    @apply inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin;
+  }
+
+  /* Focus visible styles */
+  .focus-visible:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Custom button variants */
+  .btn-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary)) 100%);
+    @apply text-primary-foreground hover:opacity-90 transition-opacity;
+  }
+
+  /* Card hover effects */
+  .card-hover {
+    @apply transition-all duration-200 hover:shadow-lg hover:-translate-y-1;
+  }
+
+  /* Form group spacing */
+  .form-group {
+    @apply space-y-2;
+  }
+
+  .form-group label {
+    @apply text-sm font-medium text-foreground;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    @apply w-full;
+  }
+
+  /* Grid layouts */
+  .grid-responsive {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+  }
+
+  .grid-tools {
+    @apply grid grid-cols-1 lg:grid-cols-2 gap-8;
+  }
+
+  /* Utility classes */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  @keyframes fadeIn {
+    from { 
+      opacity: 0; 
+      transform: translateY(10px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+
+  @keyframes slideInFromRight {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-in {
+    animation: slideInFromRight 0.3s ease-out;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Container utilities */
+  .container-responsive {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Typography utilities */
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent-foreground)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Background utilities */
+  .bg-gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary)) 100%);
+  }
+
+  .bg-gradient-muted {
+    background: linear-gradient(135deg, hsl(var(--muted)) 0%, hsl(var(--accent)) 100%);
+  }
+
+  /* Shadow utilities */
+  .shadow-glow {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+
+  .shadow-inner-border {
+    box-shadow: inset 0 0 0 1px hsl(var(--border));
+  }
+
+  /* Interactive utilities */
+  .interactive-scale {
+    @apply transition-transform duration-200 hover:scale-105 active:scale-95;
+  }
+
+  .interactive-fade {
+    @apply transition-opacity duration-200 hover:opacity-80;
+  }
+
+  /* Mobile-specific utilities */
+  @media (max-width: 768px) {
+    .mobile-stack {
+      @apply flex-col space-y-2 space-x-0;
+    }
+
+    .mobile-full {
+      @apply w-full;
+    }
+
+    .mobile-hidden {
+      @apply hidden;
+    }
+  }
+
+  /* Print utilities */
+  @media print {
+    .print-hidden {
+      display: none !important;
+    }
+
+    .print-visible {
+      display: block !important;
+    }
+  }
+}
+
+/* Custom component styles */
+.invoice-grid {
+  display: grid;
+  grid-template-columns: 5fr 2fr 2fr 2fr 1fr;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .invoice-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* Tool-specific styles */
+.qr-preview,
+.barcode-preview {
+  @apply border-2 border-dashed border-border rounded-lg bg-white dark:bg-muted p-4 min-h-[200px] flex items-center justify-center;
+}
+
+.signature-pad-container {
+  @apply relative w-full bg-white dark:bg-card rounded-lg overflow-hidden;
+}
+
+.password-strength-indicator {
+  @apply w-full h-2 bg-muted rounded-full overflow-hidden;
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --border: hsl(0, 0%, 0%);
+    --ring: hsl(0, 0%, 0%);
+  }
+
+  .dark {
+    --border: hsl(0, 0%, 100%);
+    --ring: hsl(0, 0%, 100%);
+  }
+}
+
+/* Focus management for keyboard navigation */
+.skip-link {
+  @apply absolute -top-10 left-4 bg-primary text-primary-foreground px-4 py-2 rounded-md opacity-0 focus:opacity-100 focus:top-4 transition-all z-50;
+}
+
+/* Loading states */
+.loading-shimmer {
+  background: linear-gradient(90deg, 
+    hsl(var(--muted)) 25%, 
+    hsl(var(--accent)) 50%, 
+    hsl(var(--muted)) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
