@@ -26,75 +26,134 @@ export default function Home() {
   const ActiveComponent = tabs.find(tab => tab.id === activeTab)?.component || PasswordGenerator;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
+    <div className="h-screen flex flex-col bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 overflow-hidden">
       <Navbar />
       
-      {/* Hero Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="text-center relative">
-          {/* Background Pattern */}
-          <div className="absolute inset-0 opacity-5 dark:opacity-10">
-            <div className="flex flex-wrap justify-center items-center h-full gap-8 text-6xl">
-              <span>🔐</span><span>⏱️</span><span>🌍</span><span>📱</span><span>📊</span><span>🆔</span><span>✍️</span>
-              <span>🔒</span><span>⏰</span><span>🌎</span><span>📲</span><span>📈</span><span>🏷️</span><span>📝</span>
-              <span>🛡️</span><span>🕐</span><span>🌏</span><span>💻</span><span>📋</span><span>🔑</span><span>🖊️</span>
+      {/* Main Content Container - Flex Row */}
+      <div className="flex-1 flex overflow-hidden">
+        {/* Left Side - Main Content */}
+        <div className="flex-1 flex flex-col px-4 sm:px-6 lg:px-8 py-4 min-w-0">
+          {/* Compact Hero Section */}
+          <div className="text-center relative mb-4">
+            {/* Background Pattern */}
+            <div className="absolute inset-0 opacity-5 dark:opacity-10">
+              <div className="flex flex-wrap justify-center items-center h-full gap-4 text-4xl">
+                <span>🔐</span><span>⏱️</span><span>🌍</span><span>📱</span><span>📊</span><span>🆔</span><span>✍️</span>
+              </div>
+            </div>
+            <div className="relative z-10">
+              <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-2">
+                Professional Utility Tools
+              </h1>
+              <p className="text-sm lg:text-base text-gray-600 dark:text-gray-300">
+                Generate secure passwords, QR codes, barcodes, and more. All tools work offline for your privacy.
+              </p>
             </div>
           </div>
-          <div className="relative z-10">
-            <h1 className="text-5xl lg:text-7xl font-bold text-gray-900 dark:text-white mb-6">
-              Professional Utility Tools
-            </h1>
-            <p className="text-xl lg:text-2xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              Generate secure passwords, QR codes, barcodes, and more. All tools work offline for your privacy.
+
+          {/* Compact Tools Navigation Tabs */}
+          <div className="mb-4">
+            <div className="flex flex-wrap gap-2 justify-center">
+              {tabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={cn(
+                    "px-4 py-2 text-sm font-bold rounded-xl transition-all duration-300 transform hover:scale-105 border",
+                    activeTab === tab.id
+                      ? `bg-gradient-to-r ${tab.color} text-white shadow-lg border-white/30 scale-105`
+                      : "bg-white/80 dark:bg-slate-800/80 text-gray-800 dark:text-gray-200 hover:bg-white dark:hover:bg-slate-700 backdrop-blur-sm border-gray-300 dark:border-gray-600"
+                  )}
+                  data-testid={`tab-${tab.id}`}
+                >
+                  <span className="text-lg mr-2">{tab.label.split(' ')[0]}</span>
+                  <span className="hidden sm:inline">{tab.label.substring(tab.label.indexOf(' ') + 1)}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Tab Content - Takes remaining space */}
+          <div className="flex-1 bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm rounded-2xl p-4 shadow-xl border border-gray-200 dark:border-gray-700 overflow-auto">
+            <ActiveComponent />
+          </div>
+        </div>
+
+        {/* Right Side - AdSense */}
+        <div className="w-80 bg-white/30 dark:bg-slate-800/30 backdrop-blur-sm border-l border-gray-200 dark:border-gray-700 p-4 flex flex-col">
+          <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Sponsored</h3>
+          
+          {/* Google AdSense - Large Rectangle 300x250 */}
+          {/* 
+            To implement real AdSense:
+            1. Replace this div with your AdSense code from Google AdSense dashboard
+            2. Add the script tag to index.html head section:
+               <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script>
+            3. Replace the ins element below with your actual ad unit code
+          */}
+          <div className="flex-1 min-h-[250px] bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-slate-700 dark:to-slate-600 rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-600 flex flex-col items-center justify-center text-center p-6">
+            {/* Replace this entire div with your AdSense code */}
+            <ins 
+              className="adsbygoogle"
+              style={{display: 'block'}}
+              data-ad-client="ca-pub-XXXXXXXXXX"
+              data-ad-slot="XXXXXXXXXX"
+              data-ad-format="rectangle"
+              data-full-width-responsive="true"
+            ></ins>
+            
+            {/* Remove this placeholder content when implementing real ads */}
+            <div className="mb-4">
+              <svg className="w-16 h-16 text-gray-400 dark:text-gray-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 19V6l6-3v13l-6 3z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M20 12c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+              </svg>
+            </div>
+            <h4 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">
+              AdSense Large Rectangle
+            </h4>
+            <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+              300x250 - Perfect for sidebar placement
             </p>
+            <div className="bg-white/60 dark:bg-slate-700/60 rounded-lg p-3 text-xs text-gray-500 dark:text-gray-400 font-mono">
+              Replace with your AdSense unit
+            </div>
+          </div>
+
+          {/* Google AdSense - Banner 320x100 */}
+          <div className="mt-4 h-32 bg-gradient-to-br from-purple-50 to-pink-100 dark:from-slate-700 dark:to-slate-600 rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-600 flex items-center justify-center">
+            {/* Replace with your banner AdSense code */}
+            <ins 
+              className="adsbygoogle"
+              style={{display: 'block'}}
+              data-ad-client="ca-pub-XXXXXXXXXX"
+              data-ad-slot="XXXXXXXXXX"
+              data-ad-format="horizontal"
+              data-full-width-responsive="true"
+            ></ins>
+            
+            {/* Remove this placeholder when implementing real ads */}
+            <div className="text-center">
+              <p className="text-sm font-semibold text-gray-600 dark:text-gray-400">AdSense Banner</p>
+              <p className="text-xs text-gray-500 dark:text-gray-500">320x100 - Horizontal Banner</p>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Tools Navigation Tabs */}
-        <div className="mb-8">
-          <div className="flex flex-wrap gap-4 mb-8 justify-center">
-            {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={cn(
-                  "px-8 py-4 text-lg font-bold rounded-2xl transition-all duration-300 transform hover:scale-110 hover:shadow-xl border-2",
-                  activeTab === tab.id
-                    ? `bg-gradient-to-r ${tab.color} text-white shadow-2xl border-white/30 scale-105`
-                    : "bg-white/80 dark:bg-slate-800/80 text-gray-800 dark:text-gray-200 hover:bg-white dark:hover:bg-slate-700 backdrop-blur-sm border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500"
-                )}
-                data-testid={`tab-${tab.id}`}
-              >
-                <span className="text-2xl mr-3">{tab.label.split(' ')[0]}</span>
-                <span>{tab.label.substring(tab.label.indexOf(' ') + 1)}</span>
-              </button>
-            ))}
+      {/* Compact Footer */}
+      <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border-t border-gray-200 dark:border-gray-700 px-4 py-2">
+        <div className="max-w-7xl mx-auto flex justify-between items-center text-xs text-gray-600 dark:text-gray-400">
+          <p>&copy; 2024 Daily Utility Tools. All rights reserved.</p>
+          <div className="flex space-x-4">
+            <button onClick={() => (document.querySelector('[data-testid="tab-password"]') as HTMLElement)?.click()} className="hover:text-gray-900 dark:hover:text-white">Password</button>
+            <button onClick={() => (document.querySelector('[data-testid="tab-stopwatch"]') as HTMLElement)?.click()} className="hover:text-gray-900 dark:hover:text-white">Stopwatch</button>
+            <button onClick={() => (document.querySelector('[data-testid="tab-qr"]') as HTMLElement)?.click()} className="hover:text-gray-900 dark:hover:text-white">QR Code</button>
+            <button onClick={() => (document.querySelector('[data-testid="tab-signature"]') as HTMLElement)?.click()} className="hover:text-gray-900 dark:hover:text-white">Signature</button>
           </div>
         </div>
-
-        {/* Tab Content */}
-        <div className="animate-fade-in bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700">
-          <ActiveComponent />
-        </div>
-
-        {/* AdSense Placeholder - Middle */}
-        <div className="py-6">
-          <div className="bg-muted border border-dashed border-border rounded-lg p-8 text-center">
-            <div className="text-muted-foreground">
-              <svg className="h-8 w-8 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2m-9 4v10a2 2 0 002 2h6a2 2 0 002-2V8M7 8h10" />
-              </svg>
-              <p className="text-xs">Google AdSense Advertisement</p>
-              <p className="text-xs mt-1">300x250 Medium Rectangle</p>
-            </div>
-          </div>
-        </div>
-      </main>
-
-      <Footer />
+      </div>
     </div>
   );
 }
