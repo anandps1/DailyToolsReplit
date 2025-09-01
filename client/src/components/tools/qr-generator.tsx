@@ -18,6 +18,8 @@ export default function QRGenerator() {
   const [bgColor, setBgColor] = useState("#ffffff");
   const [margin, setMargin] = useState(4);
   const [qrCodeUrl, setQrCodeUrl] = useState("");
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { toast } = useToast();
 
@@ -28,9 +30,30 @@ export default function QRGenerator() {
   }, [text, size, errorCorrection, fgColor, bgColor, margin]);
 
   const generateQR = async () => {
-    if (!text.trim()) return;
+    if (!text.trim()) {
+      setError("Please enter some text or URL to generate QR code");
+      return;
+    }
 
     try {
+      setIsGenerating(true);
+      setError(null);
+      
+      // Validate text length (QR codes have limits)
+      if (text.length > 4296) {
+        throw new Error("Text is too long for QR code (maximum 4,296 characters)");
+      }
+      
+      // Validate size
+      if (![256, 512, 1024].includes(size)) {
+        throw new Error("Invalid QR code size");
+      }
+      
+      // Validate colors
+      if (fgColor === bgColor) {
+        throw new Error("Foreground and background colors cannot be the same");
+      }
+
       const qrUrl = await generateQRCode({
         text,
         size,
@@ -41,19 +64,78 @@ export default function QRGenerator() {
         },
         margin,
       });
+      
+      if (!qrUrl) {
+        throw new Error("Failed to generate QR code");
+      }
+      
       setQrCodeUrl(qrUrl);
-    } catch (error) {
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : "Failed to generate QR code";
+      setError(errorMessage);
       toast({
         title: "Error",
-        description: "Failed to generate QR code",
+        description: errorMessage,
         variant: "destructive",
       });
+    } finally {
+      setIsGenerating(false);
     }
   };
 
   const clearQR = () => {
     setText("");
     setQrCodeUrl("");
+    setError(null);
+    toast({
+      title: "Cleared",
+      description: "QR code and text have been cleared",
+    });
+  };
+
+  // Reset function for dropdown changes
+  const resetToDefaults = () => {
+    setText("");
+    setSize(512);
+    setErrorCorrection("M");
+    setFgColor("#000000");
+    setBgColor("#ffffff");
+    setMargin(4);
+    setQrCodeUrl("");
+    setError(null);
+    
+    toast({
+      title: "Reset Complete",
+      description: "All settings have been reset to defaults",
+    });
+  };
+
+  // Handle dropdown changes with automatic regeneration
+  const handleSizeChange = (value: string) => {
+    setSize(parseInt(value));
+    setError(null);
+  };
+
+  const handleErrorCorrectionChange = (value: string) => {
+    setErrorCorrection(value);
+    setError(null);
+  };
+
+  const handleColorChange = (type: 'fg' | 'bg', value: string) => {
+    if (type === 'fg') {
+      setFgColor(value);
+      if (value === bgColor) {
+        setError("Foreground and background colors cannot be the same");
+        return;
+      }
+    } else {
+      setBgColor(value);
+      if (value === fgColor) {
+        setError("Foreground and background colors cannot be the same");
+        return;
+      }
+    }
+    setError(null);
   };
 
   const downloadQR = (format: 'png' | 'svg') => {
@@ -99,7 +181,7 @@ export default function QRGenerator() {
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <Label className="text-sm font-medium mb-2">Size (px)</Label>
-                <Select value={size.toString()} onValueChange={(value) => setSize(parseInt(value))}>
+                <Select value={size.toString()} onValueChange={handleSizeChange}>
                   <SelectTrigger data-testid="select-qr-size">
                     <SelectValue />
                   </SelectTrigger>
@@ -112,7 +194,7 @@ export default function QRGenerator() {
               </div>
               <div>
                 <Label className="text-sm font-medium mb-2">Error Correction</Label>
-                <Select value={errorCorrection} onValueChange={setErrorCorrection}>
+                <Select value={errorCorrection} onValueChange={handleErrorCorrectionChange}>
                   <SelectTrigger data-testid="select-qr-error">
                     <SelectValue />
                   </SelectTrigger>
@@ -132,7 +214,7 @@ export default function QRGenerator() {
                 <Input
                   type="color"
                   value={fgColor}
-                  onChange={(e) => setFgColor(e.target.value)}
+                  onChange={(e) => handleColorChange('fg', e.target.value)}
                   className="h-10 mt-2"
                   data-testid="input-qr-fg-color"
                 />
@@ -142,7 +224,7 @@ export default function QRGenerator() {
                 <Input
                   type="color"
                   value={bgColor}
-                  onChange={(e) => setBgColor(e.target.value)}
+                  onChange={(e) => handleColorChange('bg', e.target.value)}
                   className="h-10 mt-2"
                   data-testid="input-qr-bg-color"
                 />
@@ -167,13 +249,25 @@ export default function QRGenerator() {
               </div>
             </div>
 
-            <div className="flex gap-2">
-              <Button onClick={generateQR} className="flex-1" data-testid="button-generate-qr">
-                Generate QR Code
+            {error && (
+              <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-3 mb-4">
+                <p className="text-sm text-destructive font-medium">Error: {error}</p>
+              </div>
+            )}
+            
+            <div className="flex gap-2 mb-4">
+              <Button onClick={generateQR} className="flex-1" disabled={isGenerating || !text.trim()} data-testid="button-generate-qr">
+                {isGenerating ? "Generating..." : "Generate QR Code"}
               </Button>
               <Button onClick={clearQR} variant="secondary" data-testid="button-clear-qr">
                 <Trash2 className="h-4 w-4 mr-2" />
                 Clear
+              </Button>
+            </div>
+            
+            <div className="flex gap-2">
+              <Button onClick={resetToDefaults} variant="outline" className="flex-1" data-testid="button-reset-qr-defaults">
+                Reset to Defaults
               </Button>
             </div>
           </div>

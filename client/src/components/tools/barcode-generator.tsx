@@ -17,6 +17,8 @@ export default function BarcodeGenerator() {
   const [showText, setShowText] = useState(true);
   const [quietZone, setQuietZone] = useState(false);
   const [barcodeUrl, setBarcodeUrl] = useState("");
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { toast } = useToast();
 
@@ -27,11 +29,41 @@ export default function BarcodeGenerator() {
   }, [value, barcodeType, width, height, showText, quietZone]);
 
   const generateBarcodeImage = async () => {
-    if (!value.trim()) return;
+    if (!value.trim()) {
+      setError("Please enter a value to generate barcode");
+      return;
+    }
 
     try {
+      setIsGenerating(true);
+      setError(null);
+      
+      // Validate input based on barcode type
+      if (barcodeType === "EAN13" && (!/^\d{12,13}$/.test(value) || value.length > 13)) {
+        throw new Error("EAN-13 requires exactly 12-13 digits");
+      }
+      
+      if (barcodeType === "UPC" && (!/^\d{11,12}$/.test(value) || value.length > 12)) {
+        throw new Error("UPC-A requires exactly 11-12 digits");
+      }
+      
+      if (barcodeType === "CODE39" && !/^[A-Z0-9 $%*+\-.\/:]+$/.test(value)) {
+        throw new Error("CODE39 only supports uppercase letters, numbers, and specific symbols");
+      }
+      
+      // Validate dimensions
+      if (width < 1 || width > 4) {
+        throw new Error("Width must be between 1 and 4");
+      }
+      
+      if (height < 20 || height > 200) {
+        throw new Error("Height must be between 20 and 200 pixels");
+      }
+
       const canvas = canvasRef.current;
-      if (!canvas) return;
+      if (!canvas) {
+        throw new Error("Canvas not available");
+      }
 
       const barcodeUrl = await generateBarcode({
         value,
@@ -42,19 +74,112 @@ export default function BarcodeGenerator() {
         margin: quietZone ? 10 : 0,
       });
       
+      if (!barcodeUrl) {
+        throw new Error("Failed to generate barcode");
+      }
+      
       setBarcodeUrl(barcodeUrl);
-    } catch (error) {
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : "Failed to generate barcode. Please check your input.";
+      setError(errorMessage);
       toast({
         title: "Error",
-        description: "Failed to generate barcode. Please check your input.",
+        description: errorMessage,
         variant: "destructive",
       });
+    } finally {
+      setIsGenerating(false);
     }
   };
 
   const clearBarcode = () => {
     setValue("");
     setBarcodeUrl("");
+    setError(null);
+    toast({
+      title: "Cleared",
+      description: "Barcode and value have been cleared",
+    });
+  };
+
+  // Reset function for dropdown changes
+  const resetToDefaults = () => {
+    setBarcodeType("CODE128");
+    setValue("");
+    setWidth(2);
+    setHeight(100);
+    setShowText(true);
+    setQuietZone(false);
+    setBarcodeUrl("");
+    setError(null);
+    
+    toast({
+      title: "Reset Complete",
+      description: "All settings have been reset to defaults",
+    });
+  };
+
+  // Handle barcode type changes with validation reset
+  const handleBarcodeTypeChange = (newType: string) => {
+    setBarcodeType(newType);
+    setValue(""); // Clear value when changing type
+    setError(null);
+    setBarcodeUrl(""); // Clear existing barcode
+    
+    // Show appropriate placeholder based on type
+    toast({
+      title: "Barcode Type Changed",
+      description: `Switched to ${newType}. Please enter appropriate value.`,
+    });
+  };
+
+  // Handle numeric inputs with validation
+  const handleWidthChange = (value: string) => {
+    const numValue = parseFloat(value);
+    if (isNaN(numValue)) {
+      setWidth(2);
+    } else if (numValue < 1) {
+      setWidth(1);
+    } else if (numValue > 4) {
+      setWidth(4);
+      toast({
+        title: "Value Adjusted",
+        description: "Width cannot exceed 4",
+        variant: "destructive",
+      });
+    } else {
+      setWidth(numValue);
+    }
+    setError(null);
+  };
+
+  const handleHeightChange = (value: string) => {
+    const numValue = parseInt(value);
+    if (isNaN(numValue)) {
+      setHeight(100);
+    } else if (numValue < 20) {
+      setHeight(20);
+    } else if (numValue > 200) {
+      setHeight(200);
+      toast({
+        title: "Value Adjusted",
+        description: "Height cannot exceed 200 pixels",
+        variant: "destructive",
+      });
+    } else {
+      setHeight(numValue);
+    }
+    setError(null);
+  };
+
+  // Get placeholder text based on barcode type
+  const getPlaceholder = () => {
+    switch (barcodeType) {
+      case "EAN13": return "Enter 12-13 digits (e.g., 123456789012)";
+      case "UPC": return "Enter 11-12 digits (e.g., 12345678901)";
+      case "CODE39": return "Enter alphanumeric text (A-Z, 0-9)";
+      default: return "Enter barcode value...";
+    }
   };
 
   const downloadBarcode = (format: 'png' | 'svg') => {
@@ -87,7 +212,7 @@ export default function BarcodeGenerator() {
           <div className="space-y-6">
             <div>
               <Label className="text-sm font-medium mb-2">Barcode Type</Label>
-              <Select value={barcodeType} onValueChange={setBarcodeType}>
+              <Select value={barcodeType} onValueChange={handleBarcodeTypeChange}>
                 <SelectTrigger className="mt-2" data-testid="select-barcode-type">
                   <SelectValue />
                 </SelectTrigger>
@@ -104,7 +229,7 @@ export default function BarcodeGenerator() {
               <Label className="text-sm font-medium mb-2">Barcode Value</Label>
               <Input
                 type="text"
-                placeholder="Enter barcode value..."
+                placeholder={getPlaceholder()}
                 value={value}
                 onChange={(e) => setValue(e.target.value)}
                 className="mt-2"
@@ -124,7 +249,7 @@ export default function BarcodeGenerator() {
                   max="4"
                   step="0.1"
                   value={width}
-                  onChange={(e) => setWidth(parseFloat(e.target.value) || 2)}
+                  onChange={(e) => handleWidthChange(e.target.value)}
                   className="mt-2"
                   data-testid="input-barcode-width"
                 />
@@ -136,7 +261,7 @@ export default function BarcodeGenerator() {
                   min="20"
                   max="200"
                   value={height}
-                  onChange={(e) => setHeight(parseInt(e.target.value) || 100)}
+                  onChange={(e) => handleHeightChange(e.target.value)}
                   className="mt-2"
                   data-testid="input-barcode-height"
                 />
@@ -167,13 +292,25 @@ export default function BarcodeGenerator() {
               </div>
             </div>
 
-            <div className="flex gap-2">
-              <Button onClick={generateBarcodeImage} className="flex-1" data-testid="button-generate-barcode">
-                Generate Barcode
+            {error && (
+              <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-3 mb-4">
+                <p className="text-sm text-destructive font-medium">Error: {error}</p>
+              </div>
+            )}
+            
+            <div className="flex gap-2 mb-4">
+              <Button onClick={generateBarcodeImage} className="flex-1" disabled={isGenerating || !value.trim()} data-testid="button-generate-barcode">
+                {isGenerating ? "Generating..." : "Generate Barcode"}
               </Button>
               <Button onClick={clearBarcode} variant="secondary" data-testid="button-clear-barcode">
                 <Trash2 className="h-4 w-4 mr-2" />
                 Clear
+              </Button>
+            </div>
+            
+            <div className="flex gap-2">
+              <Button onClick={resetToDefaults} variant="outline" className="flex-1" data-testid="button-reset-barcode-defaults">
+                Reset to Defaults
               </Button>
             </div>
           </div>

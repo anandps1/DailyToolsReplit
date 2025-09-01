@@ -23,16 +23,87 @@ export default function PasswordGenerator() {
   const [password, setPassword] = useState("");
   const [strength, setStrength] = useState({ score: 0, text: "Weak" });
   const [bulkCount, setBulkCount] = useState(1);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
 
   useEffect(() => {
     generateNewPassword();
   }, [length, options]);
 
-  const generateNewPassword = () => {
-    const newPassword = generatePassword(length, options);
-    setPassword(newPassword);
-    setStrength(getPasswordStrength(newPassword));
+  // Reset function for dropdown changes
+  const resetToDefaults = () => {
+    setLength(16);
+    setOptions({
+      uppercase: true,
+      lowercase: true,
+      numbers: true,
+      symbols: false,
+      excludeAmbiguous: false,
+      excludeSimilar: false,
+    });
+    setBulkCount(1);
+    setPassword("");
+    setStrength({ score: 0, text: "Weak" });
+    setError(null);
+    
+    toast({
+      title: "Reset Complete",
+      description: "All settings have been reset to defaults",
+    });
+  };
+
+  // Handle bulk count changes with validation
+  const handleBulkCountChange = (value: string) => {
+    const numValue = parseInt(value);
+    if (isNaN(numValue) || numValue < 1) {
+      setBulkCount(1);
+    } else if (numValue > 100) {
+      setBulkCount(100);
+      toast({
+        title: "Value Adjusted",
+        description: "Bulk count cannot exceed 100",
+        variant: "destructive",
+      });
+    } else {
+      setBulkCount(numValue);
+    }
+  };
+
+  const generateNewPassword = async () => {
+    try {
+      setIsGenerating(true);
+      setError(null);
+      
+      // Validate that at least one character type is selected
+      const hasAnyType = options.uppercase || options.lowercase || options.numbers || options.symbols;
+      if (!hasAnyType) {
+        throw new Error("Please select at least one character type");
+      }
+      
+      // Validate length
+      if (length < 4 || length > 64) {
+        throw new Error("Password length must be between 4 and 64 characters");
+      }
+      
+      const newPassword = generatePassword(length, options);
+      if (!newPassword) {
+        throw new Error("Failed to generate password");
+      }
+      
+      setPassword(newPassword);
+      setStrength(getPasswordStrength(newPassword));
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : "Unknown error occurred";
+      setError(errorMessage);
+      toast({
+        title: "Error",
+        description: errorMessage,
+        variant: "destructive",
+      });
+    } finally {
+      setIsGenerating(false);
+    }
   };
 
   const copyPassword = async () => {
@@ -51,23 +122,55 @@ export default function PasswordGenerator() {
     }
   };
 
-  const generateBulkPasswords = () => {
-    const passwords = Array.from({ length: bulkCount }, () => 
-      generatePassword(length, options)
-    ).join('\n');
+  const generateBulkPasswords = async () => {
+    try {
+      setIsGenerating(true);
+      setError(null);
+      
+      // Validate bulk count
+      if (bulkCount < 1 || bulkCount > 100) {
+        throw new Error("Bulk count must be between 1 and 100");
+      }
+      
+      // Validate options
+      const hasAnyType = options.uppercase || options.lowercase || options.numbers || options.symbols;
+      if (!hasAnyType) {
+        throw new Error("Please select at least one character type");
+      }
+      
+      const passwords = Array.from({ length: bulkCount }, () => {
+        const pwd = generatePassword(length, options);
+        if (!pwd) throw new Error("Failed to generate one or more passwords");
+        return pwd;
+      }).join('\n');
 
-    const blob = new Blob([passwords], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `passwords-${new Date().toISOString().split('T')[0]}.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
+      if (!passwords) {
+        throw new Error("No passwords were generated");
+      }
 
-    toast({
-      title: "Downloaded!",
-      description: `${bulkCount} passwords downloaded`,
-    });
+      const blob = new Blob([passwords], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `passwords-${new Date().toISOString().split('T')[0]}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+
+      toast({
+        title: "Downloaded!",
+        description: `${bulkCount} passwords downloaded`,
+      });
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : "Failed to generate bulk passwords";
+      setError(errorMessage);
+      toast({
+        title: "Error",
+        description: errorMessage,
+        variant: "destructive",
+      });
+    } finally {
+      setIsGenerating(false);
+    }
   };
 
   const getStrengthColor = () => {
@@ -189,13 +292,14 @@ export default function PasswordGenerator() {
                   min="1"
                   max="100"
                   value={bulkCount}
-                  onChange={(e) => setBulkCount(parseInt(e.target.value) || 1)}
+                  onChange={(e) => handleBulkCountChange(e.target.value)}
                   className="flex-1"
                   data-testid="input-bulk-count"
                 />
                 <Button 
                   onClick={generateBulkPasswords}
                   variant="secondary"
+                  disabled={isGenerating}
                   data-testid="button-generate-bulk"
                 >
                   <Download className="h-4 w-4 mr-2" />
@@ -231,6 +335,7 @@ export default function PasswordGenerator() {
                     size="sm"
                     variant="ghost"
                     onClick={generateNewPassword}
+                    disabled={isGenerating}
                     className="h-8 w-8 p-0"
                     data-testid="button-regenerate-password"
                   >
@@ -248,6 +353,18 @@ export default function PasswordGenerator() {
               <div className="bg-muted rounded-full h-2">
                 <div className={cn("rounded-full h-2 transition-all duration-300", getStrengthColor(), getStrengthWidth())} />
               </div>
+            </div>
+
+            {error && (
+              <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-3 mb-4">
+                <p className="text-sm text-destructive font-medium">Error: {error}</p>
+              </div>
+            )}
+            
+            <div className="flex gap-2 mb-4">
+              <Button onClick={resetToDefaults} variant="outline" className="flex-1" data-testid="button-reset-defaults">
+                Reset to Defaults
+              </Button>
             </div>
 
             <div className="bg-muted rounded-lg p-4">

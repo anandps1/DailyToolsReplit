@@ -19,16 +19,98 @@ export default function UUIDGenerator() {
     braces: false,
   });
   const [uuids, setUuids] = useState("");
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  const generateUUIDList = () => {
-    const uuidList = generateUUIDs(quantity, version as 'v4' | 'v7', options);
-    setUuids(uuidList.join('\n'));
+  const generateUUIDList = async () => {
+    try {
+      setIsGenerating(true);
+      setError(null);
+      
+      if (quantity < 1 || quantity > 1000) {
+        throw new Error("Quantity must be between 1 and 1000");
+      }
+      
+      const uuidList = generateUUIDs(quantity, version as 'v4' | 'v7', options);
+      
+      if (!uuidList || uuidList.length === 0) {
+        throw new Error("Failed to generate UUIDs");
+      }
+      
+      setUuids(uuidList.join('\n'));
+      
+      toast({
+        title: "Success!",
+        description: `Generated ${quantity} UUID${quantity > 1 ? 's' : ''} successfully`,
+      });
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : "Failed to generate UUIDs";
+      setError(errorMessage);
+      toast({
+        title: "Error",
+        description: errorMessage,
+        variant: "destructive",
+      });
+    } finally {
+      setIsGenerating(false);
+    }
   };
 
   const clearUUIDs = () => {
     setUuids("");
+    setError(null);
+    toast({
+      title: "Cleared",
+      description: "Generated UUIDs have been cleared",
+    });
+  };
+
+  // Reset function for dropdown changes
+  const resetToDefaults = () => {
+    setVersion("v4");
+    setQuantity(5);
+    setOptions({
+      uppercase: true,
+      hyphens: true,
+      braces: false,
+    });
+    setUuids("");
+    setError(null);
+    
+    toast({
+      title: "Reset Complete",
+      description: "All settings have been reset to defaults",
+    });
+  };
+
+  // Handle quantity changes with validation
+  const handleQuantityChange = (value: string) => {
+    const numValue = parseInt(value);
+    if (isNaN(numValue) || numValue < 1) {
+      setQuantity(1);
+    } else if (numValue > 1000) {
+      setQuantity(1000);
+      toast({
+        title: "Value Adjusted",
+        description: "Quantity cannot exceed 1000",
+        variant: "destructive",
+      });
+    } else {
+      setQuantity(numValue);
+    }
+    setError(null);
+  };
+
+  // Handle version changes
+  const handleVersionChange = (newVersion: string) => {
+    setVersion(newVersion);
+    setError(null);
+    toast({
+      title: "Version Changed",
+      description: `Switched to UUID ${newVersion.toUpperCase()}`,
+    });
   };
 
   const copyAllUUIDs = async () => {
@@ -97,7 +179,7 @@ export default function UUIDGenerator() {
           <div className="space-y-6">
             <div>
               <Label className="text-sm font-medium mb-3">UUID Version</Label>
-              <RadioGroup value={version} onValueChange={setVersion} className="grid grid-cols-2 gap-2 mt-3">
+              <RadioGroup value={version} onValueChange={handleVersionChange} className="grid grid-cols-2 gap-2 mt-3">
                 <div className="flex items-center space-x-2 p-3 border border-border rounded-lg">
                   <RadioGroupItem value="v4" id="uuid-v4" data-testid="radio-uuid-v4" />
                   <div>
@@ -122,7 +204,7 @@ export default function UUIDGenerator() {
                 min="1"
                 max="1000"
                 value={quantity}
-                onChange={(e) => setQuantity(parseInt(e.target.value) || 1)}
+                onChange={(e) => handleQuantityChange(e.target.value)}
                 className="mt-2"
                 data-testid="input-uuid-quantity"
               />
@@ -162,13 +244,25 @@ export default function UUIDGenerator() {
               </div>
             </div>
 
-            <div className="flex gap-2">
-              <Button onClick={generateUUIDList} className="flex-1" data-testid="button-generate-uuids">
-                Generate UUIDs
+            {error && (
+              <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-3 mb-4">
+                <p className="text-sm text-destructive font-medium">Error: {error}</p>
+              </div>
+            )}
+            
+            <div className="flex gap-2 mb-4">
+              <Button onClick={generateUUIDList} className="flex-1" disabled={isGenerating} data-testid="button-generate-uuids">
+                {isGenerating ? "Generating..." : "Generate UUIDs"}
               </Button>
               <Button onClick={clearUUIDs} variant="secondary" data-testid="button-clear-uuids">
                 <Trash2 className="h-4 w-4 mr-2" />
                 Clear
+              </Button>
+            </div>
+            
+            <div className="flex gap-2">
+              <Button onClick={resetToDefaults} variant="outline" className="flex-1" data-testid="button-reset-uuid-defaults">
+                Reset to Defaults
               </Button>
             </div>
           </div>
