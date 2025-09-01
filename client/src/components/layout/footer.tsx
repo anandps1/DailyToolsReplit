@@ -64,7 +64,7 @@ export default function Footer() {
         
         <div className="border-t border-border mt-8 pt-8 text-center text-sm text-muted-foreground">
           <p className="flex items-center justify-center gap-1">
-            &copy; 2024 Daily Utility Tools. All rights reserved. Made with <Heart className="h-4 w-4 text-red-500" /> for developers and productivity enthusiasts.
+            &copy; 2025 Daily Utility Tools. All rights reserved. Made with <Heart className="h-4 w-4 text-red-500" /> for developers and productivity enthusiasts.
           </p>
         </div>
       </div>

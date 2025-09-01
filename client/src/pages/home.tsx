@@ -26,11 +26,11 @@ export default function Home() {
   const ActiveComponent = tabs.find(tab => tab.id === activeTab)?.component || PasswordGenerator;
 
   return (
-    <div className="h-screen flex flex-col bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 overflow-hidden">
+    <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
       <Navbar />
       
       {/* Main Content Container - Responsive Layout */}
-      <div className="flex-1 flex flex-col lg:flex-row overflow-hidden">
+      <div className="flex-1 flex flex-col lg:flex-row lg:overflow-hidden">
         {/* Main Content */}
         <div className="flex-1 flex flex-col px-2 sm:px-4 lg:px-8 py-2 lg:py-4 min-w-0">
           {/* Compact Hero Section */}
@@ -74,7 +74,7 @@ export default function Home() {
           </div>
 
           {/* Tab Content - Takes remaining space */}
-          <div className="flex-1 bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm rounded-xl lg:rounded-2xl p-2 sm:p-4 shadow-xl border border-gray-200 dark:border-gray-700 overflow-auto">
+          <div className="flex-1 lg:min-h-0 bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm rounded-xl lg:rounded-2xl p-2 sm:p-4 shadow-xl border border-gray-200 dark:border-gray-700 overflow-auto">
             <ActiveComponent />
           </div>
         </div>
@@ -165,7 +165,7 @@ export default function Home() {
       {/* Compact Footer */}
       <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border-t border-gray-200 dark:border-gray-700 px-2 sm:px-4 py-1 sm:py-2">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center text-xs text-gray-600 dark:text-gray-400 gap-2 sm:gap-0">
-          <p className="text-center sm:text-left">&copy; 2024 Daily Utility Tools. All rights reserved.</p>
+          <p className="text-center sm:text-left">&copy; 2025 Daily Utility Tools. All rights reserved.</p>
           <div className="flex space-x-2 sm:space-x-4 text-xs">
             <button onClick={() => (document.querySelector('[data-testid="tab-password"]') as HTMLElement)?.click()} className="hover:text-gray-900 dark:hover:text-white">Password</button>
             <button onClick={() => (document.querySelector('[data-testid="tab-stopwatch"]') as HTMLElement)?.click()} className="hover:text-gray-900 dark:hover:text-white">Stopwatch</button>
