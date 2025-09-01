@@ -1,7 +1,7 @@
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { ModeToggle } from "@/components/ui/mode-toggle";
-import { User, LogOut, Menu } from "lucide-react";
+import { User, LogOut, Menu, Shield } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -26,8 +26,11 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           <div className="flex items-center">
-            <div className="flex-shrink-0">
-              <h1 className="text-xl font-bold text-foreground">Daily Utilities</h1>
+            <div className="flex items-center space-x-3">
+              <div className="flex items-center justify-center w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg">
+                <Shield className="h-6 w-6 text-white" />
+              </div>
+              <h1 className="text-xl font-bold text-foreground">Password Generator</h1>
             </div>
           </div>
           
@@ -68,8 +71,8 @@ export default function Navbar() {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <Button onClick={handleLogin} data-testid="button-login">
-                Sign In
+              <Button variant="outline" onClick={handleLogin} data-testid="button-login" className="text-sm">
+                Sign In (Optional)
               </Button>
             )}
 
