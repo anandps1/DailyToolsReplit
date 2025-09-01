@@ -5,21 +5,19 @@ import PasswordGenerator from "@/components/tools/password-generator";
 import QRGenerator from "@/components/tools/qr-generator";
 import BarcodeGenerator from "@/components/tools/barcode-generator";
 import UUIDGenerator from "@/components/tools/uuid-generator";
-import InvoiceGenerator from "@/components/tools/invoice-generator";
 import SignatureMaker from "@/components/tools/signature-maker";
 import Stopwatch from "@/components/tools/stopwatch";
 import WorldTime from "@/components/tools/world-time";
 import { cn } from "@/lib/utils";
 
 const tabs = [
-  { id: 'password', label: '🔐 Password Generator', component: PasswordGenerator },
-  { id: 'stopwatch', label: '⏱️ Stopwatch', component: Stopwatch },
-  { id: 'worldtime', label: '🌍 World Time', component: WorldTime },
-  { id: 'qr', label: '📱 QR Code', component: QRGenerator },
-  { id: 'barcode', label: '📊 Barcode', component: BarcodeGenerator },
-  { id: 'uuid', label: '🆔 UUID', component: UUIDGenerator },
-  { id: 'invoice', label: '🧾 Invoice', component: InvoiceGenerator },
-  { id: 'signature', label: '✍️ Signature', component: SignatureMaker },
+  { id: 'password', label: '🔐 Password Generator', component: PasswordGenerator, color: 'from-red-500 to-orange-500' },
+  { id: 'stopwatch', label: '⏱️ Stopwatch', component: Stopwatch, color: 'from-green-500 to-emerald-500' },
+  { id: 'worldtime', label: '🌍 World Time', component: WorldTime, color: 'from-blue-500 to-cyan-500' },
+  { id: 'qr', label: '📱 QR Code', component: QRGenerator, color: 'from-purple-500 to-violet-500' },
+  { id: 'barcode', label: '📊 Barcode', component: BarcodeGenerator, color: 'from-indigo-500 to-blue-500' },
+  { id: 'uuid', label: '🆔 UUID', component: UUIDGenerator, color: 'from-teal-500 to-green-500' },
+  { id: 'signature', label: '✍️ Signature', component: SignatureMaker, color: 'from-pink-500 to-rose-500' },
 ];
 
 export default function Home() {
@@ -33,13 +31,23 @@ export default function Home() {
       
       {/* Hero Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="text-center">
-          <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            Professional Utility Tools
-          </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Generate secure passwords, QR codes, barcodes, and more. All tools work offline for your privacy.
-          </p>
+        <div className="text-center relative">
+          {/* Background Pattern */}
+          <div className="absolute inset-0 opacity-5 dark:opacity-10">
+            <div className="flex flex-wrap justify-center items-center h-full gap-8 text-6xl">
+              <span>🔐</span><span>⏱️</span><span>🌍</span><span>📱</span><span>📊</span><span>🆔</span><span>✍️</span>
+              <span>🔒</span><span>⏰</span><span>🌎</span><span>📲</span><span>📈</span><span>🏷️</span><span>📝</span>
+              <span>🛡️</span><span>🕐</span><span>🌏</span><span>💻</span><span>📋</span><span>🔑</span><span>🖊️</span>
+            </div>
+          </div>
+          <div className="relative z-10">
+            <h1 className="text-5xl lg:text-7xl font-bold text-gray-900 dark:text-white mb-6">
+              Professional Utility Tools
+            </h1>
+            <p className="text-xl lg:text-2xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+              Generate secure passwords, QR codes, barcodes, and more. All tools work offline for your privacy.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -47,20 +55,21 @@ export default function Home() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Tools Navigation Tabs */}
         <div className="mb-8">
-          <div className="flex flex-wrap gap-3 mb-6">
+          <div className="flex flex-wrap gap-4 mb-8 justify-center">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className={cn(
-                  "px-6 py-3 text-sm font-medium rounded-xl transition-all duration-200 transform hover:scale-105 hover:shadow-lg",
+                  "px-8 py-4 text-lg font-bold rounded-2xl transition-all duration-300 transform hover:scale-110 hover:shadow-xl border-2",
                   activeTab === tab.id
-                    ? "bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg"
-                    : "bg-white/70 dark:bg-slate-800/70 text-gray-700 dark:text-gray-300 hover:bg-white dark:hover:bg-slate-700 backdrop-blur-sm border border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:hover:border-blue-500"
+                    ? `bg-gradient-to-r ${tab.color} text-white shadow-2xl border-white/30 scale-105`
+                    : "bg-white/80 dark:bg-slate-800/80 text-gray-800 dark:text-gray-200 hover:bg-white dark:hover:bg-slate-700 backdrop-blur-sm border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500"
                 )}
                 data-testid={`tab-${tab.id}`}
               >
-                {tab.label}
+                <span className="text-2xl mr-3">{tab.label.split(' ')[0]}</span>
+                <span>{tab.label.substring(tab.label.indexOf(' ') + 1)}</span>
               </button>
             ))}
           </div>

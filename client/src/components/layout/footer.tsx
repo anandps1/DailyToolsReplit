@@ -6,9 +6,9 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid md:grid-cols-4 gap-8">
           <div>
-            <h3 className="text-lg font-semibold mb-4">Daily Utilities</h3>
+            <h3 className="text-lg font-semibold mb-4">Daily Utility Tools</h3>
             <p className="text-muted-foreground text-sm mb-4">
-              Free online utility tools for password generation, QR codes, barcodes, UUIDs, invoices, and digital signatures.
+              Free online utility tools for password generation, stopwatch, world time, QR codes, barcodes, UUIDs, and digital signatures.
             </p>
             <div className="flex space-x-4">
               <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
@@ -32,12 +32,13 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Tools</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><button onClick={() => window.location.href = '#'} className="hover:text-foreground transition-colors">Password Generator</button></li>
-              <li><button onClick={() => window.location.href = '#'} className="hover:text-foreground transition-colors">QR Code Generator</button></li>
-              <li><button onClick={() => window.location.href = '#'} className="hover:text-foreground transition-colors">Barcode Generator</button></li>
-              <li><button onClick={() => window.location.href = '#'} className="hover:text-foreground transition-colors">UUID Generator</button></li>
-              <li><button onClick={() => window.location.href = '#'} className="hover:text-foreground transition-colors">Invoice Generator</button></li>
-              <li><button onClick={() => window.location.href = '#'} className="hover:text-foreground transition-colors">Signature Maker</button></li>
+              <li><button onClick={() => (document.querySelector('[data-testid="tab-password"]') as HTMLElement)?.click()} className="hover:text-foreground transition-colors">Password Generator</button></li>
+              <li><button onClick={() => (document.querySelector('[data-testid="tab-stopwatch"]') as HTMLElement)?.click()} className="hover:text-foreground transition-colors">Stopwatch</button></li>
+              <li><button onClick={() => (document.querySelector('[data-testid="tab-worldtime"]') as HTMLElement)?.click()} className="hover:text-foreground transition-colors">World Time</button></li>
+              <li><button onClick={() => (document.querySelector('[data-testid="tab-qr"]') as HTMLElement)?.click()} className="hover:text-foreground transition-colors">QR Code Generator</button></li>
+              <li><button onClick={() => (document.querySelector('[data-testid="tab-barcode"]') as HTMLElement)?.click()} className="hover:text-foreground transition-colors">Barcode Generator</button></li>
+              <li><button onClick={() => (document.querySelector('[data-testid="tab-uuid"]') as HTMLElement)?.click()} className="hover:text-foreground transition-colors">UUID Generator</button></li>
+              <li><button onClick={() => (document.querySelector('[data-testid="tab-signature"]') as HTMLElement)?.click()} className="hover:text-foreground transition-colors">Signature Maker</button></li>
             </ul>
           </div>
           
@@ -63,7 +64,7 @@ export default function Footer() {
         
         <div className="border-t border-border mt-8 pt-8 text-center text-sm text-muted-foreground">
           <p className="flex items-center justify-center gap-1">
-            &copy; 2024 Daily Utilities. All rights reserved. Made with <Heart className="h-4 w-4 text-red-500" /> for developers and productivity enthusiasts.
+            &copy; 2024 Daily Utility Tools. All rights reserved. Made with <Heart className="h-4 w-4 text-red-500" /> for developers and productivity enthusiasts.
           </p>
         </div>
       </div>

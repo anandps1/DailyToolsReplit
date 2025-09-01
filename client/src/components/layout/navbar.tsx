@@ -30,7 +30,7 @@ export default function Navbar() {
               <div className="flex items-center justify-center w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg">
                 <Shield className="h-6 w-6 text-white" />
               </div>
-              <h1 className="text-xl font-bold text-foreground">Password Generator</h1>
+              <h1 className="text-xl font-bold text-foreground">Daily Utility Tools</h1>
             </div>
           </div>
           
