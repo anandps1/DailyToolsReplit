@@ -88,7 +88,9 @@ const SidebarProvider = React.forwardRef<
         }
 
         // This sets the cookie to keep the sidebar state.
-        document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`
+        // Sanitize cookie value to prevent injection
+        const sanitizedValue = openState ? 'true' : 'false'
+        document.cookie = `${SIDEBAR_COOKIE_NAME}=${sanitizedValue}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}; SameSite=Strict; Secure`
       },
       [setOpenProp, open]
     )
