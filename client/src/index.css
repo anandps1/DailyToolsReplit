@@ -176,6 +176,41 @@
     width: 100%; 
   }
 
+  /* Global hover effects for buttons, checkboxes, and interactive elements */
+  button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.2s ease;
+  }
+
+  input[type="checkbox"]:hover,
+  input[type="radio"]:hover {
+    transform: scale(1.1);
+    transition: all 0.2s ease;
+  }
+
+  /* Tab hover effects */
+  .tab-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+  }
+
+  /* Card hover effects */
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+  }
+
+  /* Input field hover effects */
+  input:hover,
+  textarea:hover,
+  select:hover {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    transition: all 0.2s ease;
+  }
+
   /* Loading spinner */
   .spinner {
     @apply inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin;

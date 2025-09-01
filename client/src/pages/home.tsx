@@ -43,7 +43,7 @@ export default function Home() {
             </div>
             <div className="relative z-10">
               <h1 className="text-xl sm:text-2xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-1 lg:mb-2">
-                Professional Utility Tools
+                Daily Utility Tools
               </h1>
               <p className="text-xs sm:text-sm lg:text-base text-gray-600 dark:text-gray-300 hidden sm:block">
                 Generate secure passwords, QR codes, barcodes, and more. All tools work offline for your privacy.

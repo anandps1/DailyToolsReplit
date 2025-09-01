@@ -9,8 +9,8 @@ export default function Navbar() {
         <div className="flex justify-between h-16">
           <div className="flex items-center">
             <div className="flex items-center space-x-2 sm:space-x-3">
-              <div className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg">
-                <Shield className="h-4 w-4 sm:h-6 sm:w-6 text-white" />
+              <div className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-green-500 to-blue-600 rounded-lg">
+                <span className="text-white text-lg sm:text-xl font-bold">🛠️</span>
               </div>
               <h1 className="text-sm sm:text-xl font-bold text-foreground">Daily Utility Tools</h1>
             </div>

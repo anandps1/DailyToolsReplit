@@ -106,47 +106,49 @@ export default function Stopwatch() {
             </div>
             
             {/* Control Buttons */}
-            <div className="flex justify-center gap-4">
+            <div className="flex flex-wrap justify-center gap-2 sm:gap-4">
               {!isRunning ? (
                 <Button 
                   onClick={handleStart} 
-                  size="lg"
-                  className="bg-green-500 hover:bg-green-600 text-white px-8"
+                  size="sm"
+                  className="bg-green-500 hover:bg-green-600 text-white px-4 sm:px-8 py-2 sm:py-3 text-sm sm:text-base transition-all hover:scale-105"
                   data-testid="button-start-stopwatch"
                 >
-                  <Play className="h-5 w-5 mr-2" />
+                  <Play className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
                   Start
                 </Button>
               ) : (
                 <Button 
                   onClick={handlePause} 
-                  size="lg"
-                  className="bg-yellow-500 hover:bg-yellow-600 text-white px-8"
+                  size="sm"
+                  className="bg-yellow-500 hover:bg-yellow-600 text-white px-4 sm:px-8 py-2 sm:py-3 text-sm sm:text-base transition-all hover:scale-105"
                   data-testid="button-pause-stopwatch"
                 >
-                  <Pause className="h-5 w-5 mr-2" />
+                  <Pause className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
                   Pause
                 </Button>
               )}
               
               <Button 
                 onClick={handleLap} 
-                size="lg"
+                size="sm"
                 variant="outline"
                 disabled={!isRunning}
+                className="px-4 sm:px-8 py-2 sm:py-3 text-sm sm:text-base transition-all hover:scale-105 disabled:hover:scale-100"
                 data-testid="button-lap-stopwatch"
               >
-                <Square className="h-5 w-5 mr-2" />
+                <Square className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
                 Lap
               </Button>
               
               <Button 
                 onClick={handleReset} 
-                size="lg"
+                size="sm"
                 variant="outline"
+                className="px-4 sm:px-8 py-2 sm:py-3 text-sm sm:text-base transition-all hover:scale-105 border-red-500 text-red-500 hover:bg-red-50 dark:hover:bg-red-950"
                 data-testid="button-reset-stopwatch"
               >
-                <RotateCcw className="h-5 w-5 mr-2" />
+                <RotateCcw className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
                 Reset
               </Button>
             </div>
