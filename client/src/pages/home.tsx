@@ -29,58 +29,58 @@ export default function Home() {
     <div className="h-screen flex flex-col bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 overflow-hidden">
       <Navbar />
       
-      {/* Main Content Container - Flex Row */}
-      <div className="flex-1 flex overflow-hidden">
-        {/* Left Side - Main Content */}
-        <div className="flex-1 flex flex-col px-4 sm:px-6 lg:px-8 py-4 min-w-0">
+      {/* Main Content Container - Responsive Layout */}
+      <div className="flex-1 flex flex-col lg:flex-row overflow-hidden">
+        {/* Main Content */}
+        <div className="flex-1 flex flex-col px-2 sm:px-4 lg:px-8 py-2 lg:py-4 min-w-0">
           {/* Compact Hero Section */}
-          <div className="text-center relative mb-4">
+          <div className="text-center relative mb-2 lg:mb-4">
             {/* Background Pattern */}
             <div className="absolute inset-0 opacity-5 dark:opacity-10">
-              <div className="flex flex-wrap justify-center items-center h-full gap-4 text-4xl">
+              <div className="flex flex-wrap justify-center items-center h-full gap-2 lg:gap-4 text-2xl lg:text-4xl">
                 <span>🔐</span><span>⏱️</span><span>🌍</span><span>📱</span><span>📊</span><span>🆔</span><span>✍️</span>
               </div>
             </div>
             <div className="relative z-10">
-              <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-2">
+              <h1 className="text-xl sm:text-2xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-1 lg:mb-2">
                 Professional Utility Tools
               </h1>
-              <p className="text-sm lg:text-base text-gray-600 dark:text-gray-300">
+              <p className="text-xs sm:text-sm lg:text-base text-gray-600 dark:text-gray-300 hidden sm:block">
                 Generate secure passwords, QR codes, barcodes, and more. All tools work offline for your privacy.
               </p>
             </div>
           </div>
 
-          {/* Compact Tools Navigation Tabs */}
-          <div className="mb-4">
-            <div className="flex flex-wrap gap-2 justify-center">
+          {/* Mobile-Optimized Tools Navigation Tabs */}
+          <div className="mb-2 lg:mb-4">
+            <div className="flex flex-wrap gap-1 sm:gap-2 justify-center">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
                   className={cn(
-                    "px-4 py-2 text-sm font-bold rounded-xl transition-all duration-300 transform hover:scale-105 border",
+                    "px-2 sm:px-4 py-1 sm:py-2 text-xs sm:text-sm font-bold rounded-lg lg:rounded-xl transition-all duration-300 transform hover:scale-105 border",
                     activeTab === tab.id
                       ? `bg-gradient-to-r ${tab.color} text-white shadow-lg border-white/30 scale-105`
                       : "bg-white/80 dark:bg-slate-800/80 text-gray-800 dark:text-gray-200 hover:bg-white dark:hover:bg-slate-700 backdrop-blur-sm border-gray-300 dark:border-gray-600"
                   )}
                   data-testid={`tab-${tab.id}`}
                 >
-                  <span className="text-lg mr-2">{tab.label.split(' ')[0]}</span>
-                  <span className="hidden sm:inline">{tab.label.substring(tab.label.indexOf(' ') + 1)}</span>
+                  <span className="text-sm sm:text-lg mr-1 sm:mr-2">{tab.label.split(' ')[0]}</span>
+                  <span className="hidden md:inline text-xs sm:text-sm">{tab.label.substring(tab.label.indexOf(' ') + 1)}</span>
                 </button>
               ))}
             </div>
           </div>
 
           {/* Tab Content - Takes remaining space */}
-          <div className="flex-1 bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm rounded-2xl p-4 shadow-xl border border-gray-200 dark:border-gray-700 overflow-auto">
+          <div className="flex-1 bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm rounded-xl lg:rounded-2xl p-2 sm:p-4 shadow-xl border border-gray-200 dark:border-gray-700 overflow-auto">
             <ActiveComponent />
           </div>
         </div>
 
-        {/* Right Side - AdSense */}
-        <div className="w-80 bg-white/30 dark:bg-slate-800/30 backdrop-blur-sm border-l border-gray-200 dark:border-gray-700 p-4 flex flex-col">
+        {/* Right Side - AdSense (Hidden on mobile, shown on desktop) */}
+        <div className="hidden lg:flex lg:w-80 bg-white/30 dark:bg-slate-800/30 backdrop-blur-sm border-l border-gray-200 dark:border-gray-700 p-4 flex-col">
           <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Sponsored</h3>
           
           {/* Google AdSense - Large Rectangle 300x250 */}
@@ -140,13 +140,33 @@ export default function Home() {
             </div>
           </div>
         </div>
+
+        {/* Mobile AdSense - Bottom banner (visible only on mobile) */}
+        <div className="lg:hidden bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border-t border-gray-200 dark:border-gray-700 p-2">
+          <div className="h-16 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-slate-700 dark:to-slate-600 rounded-lg border border-dashed border-gray-300 dark:border-gray-600 flex items-center justify-center">
+            {/* Mobile AdSense Banner */}
+            <ins 
+              className="adsbygoogle"
+              style={{display: 'block'}}
+              data-ad-client="ca-pub-XXXXXXXXXX"
+              data-ad-slot="XXXXXXXXXX"
+              data-ad-format="horizontal"
+              data-full-width-responsive="true"
+            ></ins>
+            
+            {/* Placeholder - remove when implementing real ads */}
+            <div className="text-center">
+              <p className="text-xs font-semibold text-gray-600 dark:text-gray-400">Mobile AdSense Banner</p>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Compact Footer */}
-      <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border-t border-gray-200 dark:border-gray-700 px-4 py-2">
-        <div className="max-w-7xl mx-auto flex justify-between items-center text-xs text-gray-600 dark:text-gray-400">
-          <p>&copy; 2024 Daily Utility Tools. All rights reserved.</p>
-          <div className="flex space-x-4">
+      <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border-t border-gray-200 dark:border-gray-700 px-2 sm:px-4 py-1 sm:py-2">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center text-xs text-gray-600 dark:text-gray-400 gap-2 sm:gap-0">
+          <p className="text-center sm:text-left">&copy; 2024 Daily Utility Tools. All rights reserved.</p>
+          <div className="flex space-x-2 sm:space-x-4 text-xs">
             <button onClick={() => (document.querySelector('[data-testid="tab-password"]') as HTMLElement)?.click()} className="hover:text-gray-900 dark:hover:text-white">Password</button>
             <button onClick={() => (document.querySelector('[data-testid="tab-stopwatch"]') as HTMLElement)?.click()} className="hover:text-gray-900 dark:hover:text-white">Stopwatch</button>
             <button onClick={() => (document.querySelector('[data-testid="tab-qr"]') as HTMLElement)?.click()} className="hover:text-gray-900 dark:hover:text-white">QR Code</button>
