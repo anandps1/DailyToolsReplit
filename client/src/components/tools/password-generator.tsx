@@ -8,6 +8,7 @@ import { Slider } from "@/components/ui/slider";
 import { useToast } from "@/hooks/use-toast";
 import { generatePassword, getPasswordStrength } from "@/lib/password";
 import { Copy, RefreshCw, Download } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export default function PasswordGenerator() {
   const [length, setLength] = useState(16);

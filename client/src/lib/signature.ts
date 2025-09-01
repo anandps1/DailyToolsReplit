@@ -34,6 +34,9 @@ export function initSignaturePad(canvas: HTMLCanvasElement, options: SignaturePa
     backgroundColor: options.backgroundColor || 'rgba(0,0,0,0)',
   });
   
+  // Store canvas reference for later use
+  (signaturePad as any)._canvas = canvas;
+  
   return signaturePad;
 }
 
@@ -58,15 +61,13 @@ export async function downloadSignature(
     throw new Error('Signature pad is empty');
   }
   
-  const canvas = signaturePad.getCanvas();
+  const canvas = (signaturePad as any)._canvas as HTMLCanvasElement;
   let dataUrl: string;
   let filename: string;
   
   switch (format) {
     case 'png':
-      dataUrl = signaturePad.toDataURL('image/png', {
-        backgroundColor: options.backgroundColor || 'rgba(0,0,0,0)'
-      });
+      dataUrl = signaturePad.toDataURL('image/png');
       filename = `signature-${new Date().toISOString().split('T')[0]}.png`;
       break;
       
@@ -82,9 +83,7 @@ export async function downloadSignature(
         format: [canvas.width, canvas.height]
       });
       
-      const imgData = signaturePad.toDataURL('image/png', {
-        backgroundColor: options.backgroundColor || '#ffffff'
-      });
+      const imgData = signaturePad.toDataURL('image/png');
       
       pdf.addImage(imgData, 'PNG', 0, 0, canvas.width, canvas.height);
       pdf.save(`signature-${new Date().toISOString().split('T')[0]}.pdf`);
@@ -102,7 +101,7 @@ export async function downloadSignature(
 }
 
 export function resizeSignaturePad(signaturePad: SignaturePad): void {
-  const canvas = signaturePad.getCanvas();
+  const canvas = (signaturePad as any)._canvas as HTMLCanvasElement;
   const ratio = Math.max(window.devicePixelRatio || 1, 1);
   const rect = canvas.getBoundingClientRect();
   
