@@ -91,7 +91,7 @@ export default function UUIDGenerator() {
   return (
     <Card>
       <CardContent className="p-6">
-        <h2 className="text-2xl font-semibold mb-6">UUID Generator</h2>
+        <h2 className="text-2xl mb-6 font-bold">                                                                                                       UUID Generator</h2>
         <div className="grid lg:grid-cols-2 gap-8">
           {/* Controls */}
           <div className="space-y-6">
